@@ -1,0 +1,136 @@
+
+/* Macon County website styles */
+:root {
+  --warm-gold: #d2ad63;
+  --gold-text: #17383c;
+  --page-text: #243b3e;
+  --card-border: #8fa79f;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  color: var(--page-text);
+  background: #ffffff;
+  line-height: 1.6;
+}
+img { max-width: 100%; }
+a { color: #19443f; }
+a:focus, button:focus, input:focus { outline: 3px solid #d2ad63; outline-offset: 2px; }
+.skip-link { position: absolute; left: -999px; top: 0; }
+.skip-link:focus { left: 10px; top: 10px; background: white; padding: 10px; z-index: 10; }
+:focus-visible { outline: 3px solid #d2ad63; outline-offset: 3px; }
+:target { scroll-margin-top: 20px; }
+header {
+  background: #16383c;
+  color: white;
+  padding: 15px 5%;
+}
+.header-row {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.logo { display: flex; align-items: center; gap: 12px; color: white; text-decoration: none; }
+.logo-mark {
+  width: 54px; height: 54px; border: 2px solid #d2ad63; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; color: #f4e7c8;
+  font-family: Georgia, "Times New Roman", serif; font-size: 23px;
+}
+.logo strong { display: block; font-family: Georgia, "Times New Roman", serif; font-size: 21px; letter-spacing: 1px; }
+.logo small { color: #e4cf9e; letter-spacing: 2px; font-size: 10px; }
+#menu-check { display: none; }
+.menu-label { display: none; color: white; border: 1px solid #8aa09d; padding: 7px 11px; cursor: pointer; }
+nav ul { list-style: none; margin: 12px 0 0; padding: 0; display: flex; gap: 4px; }
+nav li { position: relative; }
+nav a {
+  display: block; padding: 9px 12px; color: white; text-decoration: none; font-size: 14px;
+}
+nav a:hover, nav a:focus { background: #315d55; }
+nav a[aria-current="page"] { background: var(--warm-gold); color: var(--gold-text); font-weight: bold; }
+.submenu {
+  display: none; position: absolute; top: 100%; left: 0; min-width: 190px;
+  background: #16383c; padding: 5px; z-index: 5;
+}
+nav li:hover > .submenu, nav li:focus-within > .submenu { display: block; }
+.submenu a { padding: 8px 10px; }
+.hero {
+  background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.35)), url("https://images.pexels.com/photos/417074/pexels-photo-417074.jpeg?auto=compress&cs=tinysrgb&w=1200&q=75") center/cover;
+  color: white; padding: 95px 5%; text-align: left;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+.hero-inner, .page-banner, main, footer .footer-inner { max-width: 1100px; margin: auto; }
+.hero h1 { font: normal 46px Georgia, "Times New Roman", serif; max-width: 700px; margin: 0 0 15px; }
+.hero p { max-width: 650px; font-size: 18px; }
+.button {
+  display: inline-block; background: #d2ad63; color: #17383c; text-decoration: none;
+  padding: 10px 17px; margin: 8px 8px 0 0; font-weight: bold; border-radius: 3px;
+}
+.button:hover { background: #f0dfb8; }
+.page-banner { padding: 42px 5%; }
+.banner-wrap { background: #dfe8e3; border-bottom: 3px solid var(--warm-gold); }
+.page-banner h1 { font: normal 39px Georgia, "Times New Roman", serif; margin: 0 0 8px; color: #16383c; }
+.page-banner p { max-width: 700px; margin: 0; }
+main { padding: 35px 5% 60px; }
+h2 { color: #102f33; font: normal 29px Georgia, "Times New Roman", serif; }
+h3 { color: #163d38; font-size: 19px; }
+.section-intro { max-width: 700px; }
+.quick-links, .cards, .two-columns { display: grid; gap: 18px; }
+.quick-links { grid-template-columns: repeat(4, 1fr); margin-top: -28px; position: relative; }
+.quick-links a {
+  background: white; border: 2px solid var(--card-border); padding: 18px; text-decoration: none;
+  color: #16383c; box-shadow: 0 2px 7px #00000012;
+}
+.quick-links a:hover { background: #edf3ef; }
+.cards { grid-template-columns: repeat(3, 1fr); margin: 20px 0 35px; }
+.card { border: 2px solid var(--card-border); background: #fff; padding: 20px; }
+.card img { width: 100%; height: 170px; object-fit: cover; margin-bottom: 12px; }
+.brightened-image { filter: brightness(1.15); }
+.card img.ladybug-photo { height: auto; max-height: 420px; object-fit: contain; }
+.card h3 { margin-top: 0; }
+.card a { font-weight: bold; }
+.two-columns { grid-template-columns: 2fr 1fr; align-items: start; }
+.notice { background: #edf3ef; border: 2px solid #718d85; border-left: 6px solid #9a742e; padding: 18px; }
+.content-list li { margin-bottom: 8px; }
+table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+caption { text-align: left; font-weight: bold; color: #16383c; margin-bottom: 8px; }
+th, td { border: 1px solid #718d85; padding: 11px; text-align: left; }
+th { background: #dfe8e3; color: #102f33; }
+label { display: block; font-weight: bold; margin: 12px 0 4px; }
+footer { background: #16383c; color: white; padding: 30px 5%; }
+footer h3 { color: white; }
+.footer-inner { display: flex; justify-content: space-between; gap: 25px; flex-wrap: wrap; }
+footer a { color: #f7dea3; }
+footer a:hover, footer a:focus { color: #ffffff; text-decoration-thickness: 2px; }
+footer p { margin: 5px 0; }
+@media (max-width: 850px) {
+  .header-row { align-items: flex-start; }
+  #menu-check {
+    display: block; position: absolute; width: 1px; height: 1px; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap;
+  }
+  #menu-check:focus-visible + .menu-label { outline: 3px solid #d2ad63; outline-offset: 3px; }
+  .menu-label { display: inline-block; margin-top: 10px; }
+  nav { display: none; width: 100%; }
+  #menu-check:checked ~ nav { display: block; }
+  nav ul { display: block; }
+  nav a { padding: 10px; }
+  .submenu { display: block; position: static; padding: 0 0 0 18px; background: #21474a; }
+  .quick-links { grid-template-columns: repeat(2, 1fr); }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .two-columns { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .logo strong { font-size: 17px; }
+  .hero { padding: 65px 5%; }
+  .hero h1 { font-size: 34px; }
+  .page-banner h1 { font-size: 32px; }
+  .quick-links, .cards { grid-template-columns: 1fr; }
+  main { padding-top: 25px; }
+  table { display: block; overflow-x: auto; }
+  th, td { padding: 7px; font-size: 14px; }
+}
